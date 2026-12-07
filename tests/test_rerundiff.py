@@ -8,7 +8,8 @@ SCRIPT = str(Path(__file__).parent.parent / "examples" / "flaky_model.py")
 
 
 def write(path, text):
-    path.write_text(text, encoding="utf-8", newline="")
+    # write_bytes keeps "\n" / "\r\n" exactly as given; write_text(newline=) needs Python 3.10+
+    path.write_bytes(text.encode("utf-8"))
     return path
 
 
